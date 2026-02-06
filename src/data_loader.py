@@ -8,7 +8,6 @@ def fetch_heart_disease_data():
     """
     url = "https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data"
     
-    # Column names as per UCI documentation
     columns = [
         "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", 
         "thalach", "exang", "oldpeak", "slope", "ca", "thal", "target"
@@ -17,26 +16,21 @@ def fetch_heart_disease_data():
     print(f"Downloading data from {url}...")
     
     try:
-        # Read directly into pandas
         df = pd.read_csv(url, header=None, names=columns, na_values="?")
         
-        # Save raw data
         os.makedirs("data", exist_ok=True)
         raw_path = "data/heart_raw.csv"
         df.to_csv(raw_path, index=False)
         print(f"Raw data saved to {raw_path}")
         
-        # Basic Cleanup for convenience (handling '?' which are now NaNs)
         print("Dataset info:")
         print(df.info())
         print("\nMissing values:")
         print(df.isnull().sum())
         
-        # Drop rows with missing values (small number in this dataset)
         df_clean = df.dropna()
         
-        # The 'target' field in Cleveland data is 0=no disease, 1,2,3,4=disease.
-        # We usually convert this to binary: 0 vs 1 (presence)
+
         df_clean['target'] = df_clean['target'].apply(lambda x: 1 if x > 0 else 0)
         
         clean_path = "data/heart_clean.csv"

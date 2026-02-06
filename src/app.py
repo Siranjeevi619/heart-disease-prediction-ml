@@ -4,7 +4,6 @@ import numpy as np
 import pickle
 import os
 
-# Set page configuration
 st.set_page_config(
     page_title="Heart Disease Prediction",
     page_icon="❤️",
@@ -12,7 +11,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Load Model and Scaler
 @st.cache_resource
 def load_artifacts():
     try:
@@ -21,7 +19,6 @@ def load_artifacts():
         with open('models/scaler.pkl', 'rb') as f:
             scaler = pickle.load(f)
         
-        # Load metrics if available
         metrics = None
         if os.path.exists("models/metrics.json"):
             import json
@@ -38,7 +35,6 @@ model, scaler, metrics = load_artifacts()
 def main():
     st.title("❤️ Heart Disease Prediction App")
     
-    # Sidebar for Model Info
     st.sidebar.header("Model Info")
     st.sidebar.markdown("Random Forest Classifier")
     if metrics:
@@ -49,7 +45,6 @@ def main():
     Please fill in the details below.
     """)
     
-    # Input Form
     with st.form("prediction_form"):
         st.subheader("Patient Details")
         
@@ -79,18 +74,16 @@ def main():
         submit = st.form_submit_button("Predict Probability")
         
     if submit and model is not None:
-        # Prepare input vector (must match training feature order)
-        # Columns: age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+
         input_data = np.array([[age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal]])
         
-        # Scale input
         input_scaled = scaler.transform(input_data)
         
-        # Predict
+
         prediction = model.predict(input_scaled)[0]
         probability = model.predict_proba(input_scaled)[0][1]
         
-        # Display Result
+      
         st.divider()
         st.subheader("Prediction Result")
         

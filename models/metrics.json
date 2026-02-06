@@ -1,1 +1,16 @@
-{"accuracy": 0.8833333333333333}
+{
+    "accuracy": 0.85,
+    "model_type": "Random Forest (Tuned)",
+    "best_rf_params": {
+        "max_depth": null,
+        "min_samples_split": 10,
+        "n_estimators": 100
+    },
+    "best_xgb_params": {
+        "use_label_encoder": false,
+        "n_estimators": 200,
+        "max_depth": 7,
+        "learning_rate": 0.05,
+        "eval_metric": "logloss"
+    }
+}
